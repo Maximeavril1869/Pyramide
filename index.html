@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <title>Pyramide</title>
-<link rel="stylesheet" href="noyau.css?v=1">
+<link rel="stylesheet" href="noyau.css?v=2">
 <style>
 /* Identité propre au jeu */
 :root{--fond:#1A1322;--carte:#281E33;--trait:#4A3B5B;--encre:#FBF2F0;--doux:#BBA8C4;--accent:#F0925F;--surAccent:#2E1003;--voile:color-mix(in srgb,#F0925F 14%,#281E33);
@@ -23,6 +23,19 @@
 .pyr{display:flex;flex-direction:column;align-items:center;gap:5px;--cw:47px}.lg{display:flex;gap:5px;justify-content:center;position:relative}.lg em{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font-style:normal;font-weight:800;color:var(--accent)}.som{color:#FFD85C;font-size:22px;line-height:1}.som.non{opacity:.35}.pyr .c{height:calc(var(--w)*1.2)}
 .pyr.mini{--cw:19px;--z:1;gap:2px;margin-top:3px}.mini .lg{gap:2px}.mini .lg em{left:calc(100% + 2px);font-size:11px}.mini .som{font-size:12px}.mini .c{border-radius:4px;border-width:1px;outline-width:2px;outline-offset:0}.mini .p{display:none}.opp{flex-basis:108px}.centre{--cw:54px;gap:16px}@media(min-width:700px){.pyr.mini{--cw:32px}}
 </style>
+<style>*{touch-action:manipulation}</style>
+<script>
+/* Pas de zoom au double appui (iPhone) : le second appui rapproché est annulé puis rejoué en clic. */
+(function(){var t=0,x=0,y=0,sx=0,sy=0,deux=false;
+document.addEventListener('touchstart',function(e){deux=e.touches.length>1;sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+document.addEventListener('touchend',function(e){var p=e.changedTouches[0],n=Date.now(),c=e.target,
+double=!deux&&n-t<350&&Math.abs(p.clientX-x)<40&&Math.abs(p.clientY-y)<40&&Math.abs(p.clientX-sx)<10&&Math.abs(p.clientY-sy)<10;
+t=n;x=p.clientX;y=p.clientY;
+if(!double||!e.cancelable||!c.closest||c.closest('input,textarea,select,label,a,[disabled],[contenteditable]'))return;
+e.preventDefault();
+c.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:p.clientX,clientY:p.clientY}));
+},{passive:false});})();
+</script>
 </head>
 <body>
 <div id="app">
@@ -72,11 +85,11 @@
 <dialog id="dlgRules"><div class="dlg"><h2>Règles</h2><div id="regles"></div><button class="btn sun" data-close>Compris</button></div></dialog>
 <dialog id="dlgScores"><div class="dlg"><h2>Scores</h2><div id="scoresBody"></div><button class="btn sun" data-close>Fermer</button></div></dialog>
 <dialog id="dlgMenu"><div class="dlg"><h2>Menu</h2><button class="btn ghost" id="btnMenuRules">Règles</button><button class="btn ghost" id="btnMasque" hidden></button><button class="btn ghost" id="btnQuit">Quitter vers l'accueil</button><button class="btn sun" data-close>Retour à la partie</button></div></dialog>
-<script>window.APP_VERSION = '1';</script>
-<script src="outils.js?v=1"></script>
-<script src="jeu.js?v=1"></script>
-<script src="vue.js?v=1"></script>
-<script src="en-ligne.js?v=1"></script>
-<script src="noyau.js?v=1"></script>
+<script>window.APP_VERSION = '2';</script>
+<script src="outils.js?v=2"></script>
+<script src="jeu.js?v=2"></script>
+<script src="vue.js?v=2"></script>
+<script src="en-ligne.js?v=2"></script>
+<script src="noyau.js?v=2"></script>
 </body>
 </html>
